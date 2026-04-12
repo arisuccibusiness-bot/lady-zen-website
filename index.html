@@ -106,7 +106,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: url('zen-divider-2.jpg') center / cover no-repeat;
+      background: url('hero-bg.jpg') center / cover no-repeat;
       z-index: 1;
     }
 
@@ -262,17 +262,6 @@
       }
     }
 
-    /* ── CTA STRIP ───────────────────────────────────────── */
-    .cta-strip {
-      padding: 2.5rem clamp(1.5rem, 4vw, 4rem);
-      background: var(--ink);
-      border-bottom: 1px solid var(--gold-dim);
-      display: flex;
-      gap: 1.5rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
     /* ── SHOWS SECTION ────────────────────────────────────── */
     .shows-section {
       padding: clamp(4rem, 8vw, 6rem) clamp(1.5rem, 4vw, 4rem);
@@ -412,7 +401,7 @@
 
     .bio-photo {
       width: 100%;
-      aspect-ratio: 2.5 / 3;
+      aspect-ratio: 3 / 4;
       object-fit: cover;
       border: 1px solid var(--gold-dim);
     }
@@ -425,7 +414,6 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       line-height: 1.2;
-      text-align: center;
     }
 
     .bio-content p {
@@ -709,15 +697,6 @@
       .btn {
         width: 100%;
       }
-
-      .cta-strip {
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .cta-strip .btn {
-        width: 100%;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -750,15 +729,13 @@
     <div class="hero-content">
       <h1>Lady Zen</h1>
       <p class="hero-subtitle">Mezzo-Soprano · Lyric Fusion Poet · Fulbright Scholar</p>
+      <div class="hero-ctas">
+        <a href="#shows" class="btn">Upcoming Shows</a>
+        <a href="https://chat.whatsapp.com/K28HY9iszfW8fxU5KYdMP1?mode=gi_t" class="btn btn-outline" target="_blank">WhatsApp Community</a>
+        <a href="press.html" class="btn btn-outline">Press & Media</a>
+      </div>
     </div>
   </section>
-
-  <!-- CTA BUTTONS -->
-  <div class="cta-strip">
-    <a href="#shows" class="btn">Upcoming Shows</a>
-    <a href="https://chat.whatsapp.com/K28HY9iszfW8fxU5KYdMP1?mode=gi_t" class="btn btn-outline" target="_blank">WhatsApp Community</a>
-    <a href="press.html" class="btn btn-outline">Press & Media</a>
-  </div>
 
   <!-- MAILING LIST MODAL -->
   <div class="mailing-modal" id="mailingModal">
@@ -776,39 +753,39 @@
       <div class="shows-grid">
         <!-- April 19 Show -->
         <div class="show-card">
-          <img src="april-19-flyer.jpg" alt="April 19 Show - Lady Zen & The Royal Court Band" class="show-card-image">
+          <img src="april-19-new.jpg" alt="April 19 Show - Lady Zen & The Royal Court Band" class="show-card-image">
           <div class="show-card-content">
-            <h3>California Dreaming</h3>
-            <div class="show-date">April 19, 2026 · Sunday</div>
+            <h3>Lady Zen & The Royal Court Band</h3>
+            <div class="show-date">April 19, 2026 · Saturday</div>
             <div class="show-info">
-              <strong>The Royal Court Band</strong><br>
-              Special Guest Vocalist
+              Special Guest Vocalist<br>
               <strong>Hacienda El Santuario</strong><br>
               San Miguel de Allende<br>
               6:00 PM or 8:00 PM (two seatings)<br>
               Limited Seating · $650 MXN
             </div>
             <div class="show-cta">
-              <a href="https://pago.clip.mx/v3/595d0468-e137-4ed6-a725-abb2b30a1187" target="_blank">Get Tickets →</a>
+              <a href="https://app.tickettailor.com/events/ladyzenevents1/2161207" target="_blank">Get Tickets →</a>
             </div>
           </div>
         </div>
 
         <!-- May 9 Show -->
         <div class="show-card">
-          <img src="may-9-flyer.jpg" alt="May 9 Show - My Mother's Eyes Gospel Fundraiser" class="show-card-image">
+          <img src="may-9-new.jpg" alt="May 9 Show - My Mother's Eyes Gospel Fundraiser" class="show-card-image">
           <div class="show-card-content">
             <h3>My Mother's Eyes</h3>
             <div class="show-date">May 9, 2026 · Friday</div>
             <div class="show-info">
-              Mother's Day Weekend Gospel Fundraiser for Orphans
-              <strong>Live Band · Choir · Poetry · Special Guests</strong>
+              Mother's Day Weekend Gospel Fundraiser<br>
+              for Orphans<br>
+              <strong>Live Band · Choir · Poetry · Special Guests</strong><br>
               <strong>St. Paul's Anglican Episcopal Church</strong><br>
               San Miguel de Allende<br>
               $2,000 MXN
             </div>
             <div class="show-cta">
-              <a href="mailto:bookings@theladyzen.com">Get Info →</a>
+              <a href="https://app.tickettailor.com/events/ladyzenevents1/2161207" target="_blank">Get Tickets →</a>
             </div>
           </div>
         </div>
