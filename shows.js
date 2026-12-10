@@ -10,9 +10,27 @@
      SHOW DATA — edit here
   ---------------------------------------------------------- */
   var shows = [
-    /* No dates on sale right now. Add a show by copying the template below.
-       Past listings (Juke Joint Three residency, Stevie Wonder tribute,
-       Rocky Horror auditions) were removed Dec 2026.
+
+    {
+      img:   'assets/images/shows/juke-joint-three.jpg',
+      alt:   'Lady Z & The Juke Joint Three, weekly Saturday residency at Johnny\'s Piano Bar',
+      sub:   'Every Saturday · Johnny\'s Piano Bar, San Miguel de Allende',
+      title: 'Lady Z & The Juke Joint Three',
+      meta: [
+        { label: 'When',      value: 'Every Saturday · Show 6:30 PM' },
+        { label: 'Venue',     value: "Johnny's Piano Bar · San Miguel de Allende" },
+        { label: 'Cover',     value: '$400 MXN' },
+        { label: 'Featuring', value: 'Lady Zen · Osmar Aquino · Aaron Romo · Charly de Aguinaga' }
+      ],
+      desc: 'Lady Zen\'s Saturday night residency at the Piano Bar. Every week, raw, live, and soulful. The Juke Joint Three brings the groove and Lady Zen brings the fire.',
+      ctas: [
+        { label: 'Reserve Your Spot', href: 'mailto:cantordelanoche@gmail.com?subject=Juke%20Joint%20Three%20Reservation', primary: true },
+        { label: 'WhatsApp', href: 'https://wa.me/524151671418', primary: false }
+      ]
+    },
+    /* Add a show by copying the template below.
+       Past listings (Stevie Wonder tribute, Rocky Horror auditions)
+       were removed Dec 2026.
 
     {
       img:   'assets/images/shows/FILE.jpg',
