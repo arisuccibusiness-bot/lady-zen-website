@@ -1,0 +1,6 @@
+wrangler.jsonc
+netlify.toml
+.assetsignore
+.gitignore
+.git
+.wrangler
