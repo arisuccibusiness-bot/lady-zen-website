@@ -4,3 +4,4 @@ netlify.toml
 .gitignore
 .git
 .wrangler
+netlify/

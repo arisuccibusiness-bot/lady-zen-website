@@ -657,6 +657,22 @@ img {
   .hero-content .hero-logo{max-width:300px!important}
   .hero-content .hero-sub{font-size:.98rem!important}
 }
+
+/* ===== Shows: cards + popup ===== */
+.show-card{display:flex;flex-direction:column}
+.show-card img{width:100%;aspect-ratio:1172/373;object-fit:cover;background:#1a1410}
+.show-card .card-body{display:flex;flex-direction:column;flex:1}
+.show-card .btn-row{margin-top:auto;padding-top:10px}
+.show-desc{margin-top:8px;font-style:italic;font-family:var(--serif);font-size:1.02rem}
+.box-office{background:linear-gradient(180deg,rgba(200,158,82,.16),rgba(200,158,82,.06))!important;border-color:rgba(228,202,147,.42)!important;justify-content:center}
+.popup-list{display:grid;gap:10px;margin:4px 0 6px}
+.popup-list:empty{display:none}
+.popup-show{display:flex;gap:14px;align-items:center;text-decoration:none;padding:10px;border:1px solid rgba(177,135,60,.25);background:rgba(255,255,255,.5);transition:background .2s}
+.popup-show:hover{background:#fff}
+.popup-show img{width:112px;aspect-ratio:1172/373;object-fit:cover;flex:none}
+.popup-show strong{display:block;font-family:var(--serif);font-size:1.25rem;color:var(--text-dark);line-height:1.15}
+.popup-show span{display:block;font-size:.88rem;color:#6e5f50;margin-top:2px}
+@media(max-width:540px){.popup-show img{width:80px}}
 </style>
 </head>
 <body>
@@ -664,11 +680,11 @@ img {
     <div class="container nav-inner">
       <a class="nav-brand" href="index.html"><img src="assets/images/brand/lady-zen-logo.png" alt="Lady Zen logo"></a>
       <div class="nav-links">
+        <a href="#shows">Shows</a>
         <a href="#bio">About</a>
         <a href="#tedx">TEDx</a>
         <a href="#artist">Artist</a>
         <a href="#producer">Producer</a>
-        <a href="#shows">Shows</a>
         <a href="press.html">Press</a>
         <a class="nav-cta" href="#book">Book</a>
       </div>
@@ -702,7 +718,14 @@ img {
       </div>
     </section>
 
-    <section id="tedx" class="fade-in">
+    <section id="shows" class="fade-in">
+      <div class="container">
+        <div class="section-kicker">Upcoming Shows</div>
+        <h2>Come close. Lady Zen is live.</h2>
+        <p class="lead">Concerts, productions, and nights you won’t forget, from San Miguel de Allende and beyond.</p>
+      </div>
+    </section>
+        <section id="tedx" class="fade-in">
       <div class="container">
         <div class="section-kicker">TEDxSanMigueldeAllende · Now Streaming</div>
         <h2>Lady Zen on the TEDx stage.</h2>
@@ -832,14 +855,6 @@ img {
       </div>
     </section>
 
-    <section id="shows" class="fade-in">
-      <div class="container">
-        <div class="section-kicker">Upcoming Shows</div>
-        <h2>Come close. Lady Zen is live.</h2>
-        <p class="lead">From San Miguel de Allende to California, Lady Zen is live and on the move.</p>
-      </div>
-    </section>
-    <script src="shows.js"></script>
 
     <section id="book" class="section-light">
       <div class="container">
@@ -913,17 +928,17 @@ img {
     </div>
   </footer>
 
-  <div class="mailing-overlay" id="mailingOverlay" aria-hidden="true">
-    <div class="mailing-modal" role="dialog" aria-modal="true" aria-labelledby="mailingTitle">
-      <button class="mailing-close" id="mailingClose" aria-label="Close">×</button>
-      <div class="kicker">Stay Close to the Music</div>
-      <h3 id="mailingTitle">A little closer to what is unfolding.</h3>
-      <p>Be the first to hear about performances, private gatherings, and what’s moving next with Lady Zen.</p>
+  <div class="mailing-overlay" id="showsOverlay" aria-hidden="true">
+    <div class="mailing-modal" role="dialog" aria-modal="true" aria-labelledby="showsTitle">
+      <button class="mailing-close" data-close aria-label="Close">×</button>
+      <div class="kicker">Coming Up</div>
+      <h3 id="showsTitle">Come see Lady Zen live.</h3>
+      <div class="popup-list"></div>
       <div class="mailing-actions">
-        <a class="btn primary" href="https://forms.gle/vQsiu2TUiRXCTkfP8" target="_blank" rel="noopener noreferrer">Join the List</a>
-        <button class="btn dark-ghost" id="mailingDismiss" type="button">Maybe Later</button>
+        <a class="btn primary popup-all" href="https://www.tickettailor.com/events/ladyzenevents1" target="_blank" rel="noopener noreferrer">All Shows &amp; Tickets</a>
+        <a class="btn dark-ghost" href="https://forms.gle/vQsiu2TUiRXCTkfP8" target="_blank" rel="noopener noreferrer">Join the List</a>
       </div>
-      <div class="mailing-note">No noise. Just what matters.</div>
+      <div class="mailing-note">New dates go to the list first.</div>
     </div>
   </div>
 
@@ -989,22 +1004,7 @@ img {
       });
     })();
 
-    // Mailing list popup (once per session, on exit intent)
-    (function(){
-      var overlay = document.getElementById('mailingOverlay');
-      var closeBtn = document.getElementById('mailingClose');
-      var dismissBtn = document.getElementById('mailingDismiss');
-      var key = 'ladyzen_mailing_seen_session';
-      if (sessionStorage.getItem(key)) return;
-      var shown = false;
-      function openModal(){ if (shown) return; shown = true; overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false'); }
-      function closeModal(){ overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true'); sessionStorage.setItem(key,'1'); }
-      document.addEventListener('mouseout', function(e){ if (e.clientY <= 0 && !e.relatedTarget) openModal(); });
-      closeBtn.addEventListener('click', closeModal);
-      dismissBtn.addEventListener('click', closeModal);
-      overlay.addEventListener('click', function(e){ if (e.target === overlay) closeModal(); });
-      document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
-    })();
   </script>
+  <script src="shows.js" defer></script>
 </body>
 </html>

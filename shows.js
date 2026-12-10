@@ -1,127 +1,162 @@
 /* =========================================================
-   shows.js — Lady Zen show listings
-   Edit ONLY the `shows` array below to add/update/remove shows.
-   Drop this file + index.html into your site folder and zip for Cloudflare.
+   shows.js — Lady Zen upcoming shows + popup
+   1. Ticket Tailor events load automatically (Netlify function /.netlify/functions/shows).
+   2. Add shows NOT sold on Ticket Tailor (residencies, door-only nights) to `manualShows`.
+   3. A "See all events" Ticket Tailor card always shows last.
    ========================================================= */
 
 (function () {
 
-  /* ----------------------------------------------------------
-     SHOW DATA — edit here
-  ---------------------------------------------------------- */
-  var shows = [
+  var BOX_OFFICE = 'https://www.tickettailor.com/events/ladyzenevents1';
 
+  /* ----------------------------------------------------------
+     MANUAL SHOWS — edit here (not on Ticket Tailor)
+  ---------------------------------------------------------- */
+  var manualShows = [
     {
       img:   'assets/images/shows/juke-joint-three.jpg',
       alt:   'Lady Z & The Juke Joint Three, weekly Saturday residency at Johnny\'s Piano Bar',
-      sub:   'Every Saturday · Johnny\'s Piano Bar, San Miguel de Allende',
+      pos:   'center 22%',   // which part of the image to show in the wide card
+      when:  'Every Saturday · 6:30 PM',
       title: 'Lady Z & The Juke Joint Three',
-      meta: [
-        { label: 'When',      value: 'Every Saturday · Show 6:30 PM' },
-        { label: 'Venue',     value: "Johnny's Piano Bar · San Miguel de Allende" },
-        { label: 'Cover',     value: '$400 MXN' },
-        { label: 'Featuring', value: 'Lady Zen · Osmar Aquino · Aaron Romo · Charly de Aguinaga' }
-      ],
-      desc: 'Lady Zen\'s Saturday night residency at the Piano Bar. Every week, raw, live, and soulful. The Juke Joint Three brings the groove and Lady Zen brings the fire.',
-      ctas: [
-        { label: 'Reserve Your Spot', href: 'mailto:cantordelanoche@gmail.com?subject=Juke%20Joint%20Three%20Reservation', primary: true },
-        { label: 'WhatsApp', href: 'https://wa.me/524151671418', primary: false }
-      ]
-    },
-    /* Add a show by copying the template below.
-       Past listings (Stevie Wonder tribute, Rocky Horror auditions)
-       were removed Dec 2026.
-
-    {
-      img:   'assets/images/shows/FILE.jpg',
-      alt:   'Show name, date, venue',
-      sub:   'Date · Venue, San Miguel de Allende',
-      title: 'Show name',
-      meta: [
-        { label: 'Date',  value: 'Day, Month DD, YYYY · Doors 6:00 PM' },
-        { label: 'Venue', value: 'Venue · Address' }
-      ],
-      desc: 'One or two sentences about the show.',
-      ctas: [
-        { label: 'Get Tickets', href: 'https://buytickets.at/ladyzenevents1/EVENTID', primary: true }
-      ]
-    },
+      venue: "Johnny's Piano Bar · San Miguel de Allende",
+      desc:  'Lady Zen\'s Saturday night residency. Raw, live, and soulful, with Osmar Aquino, Aaron Romo, and Charly de Aguinaga. Cover $400 MXN.',
+      cta:   { label: 'Reserve Your Spot', href: 'mailto:cantordelanoche@gmail.com?subject=Juke%20Joint%20Three%20Reservation' },
+      cta2:  { label: 'WhatsApp', href: 'https://wa.me/524151671418' }
+    }
+    /* Template:
+    ,{
+      img: 'assets/images/shows/FILE.jpg', alt: 'Show name',
+      when: 'Fri, Jan 16 · 7:00 PM', title: 'Show name', venue: 'Venue · San Miguel de Allende',
+      desc: 'One or two sentences.',
+      cta: { label: 'Get Tickets', href: 'https://...' }
+    }
     */
-
   ];
 
   /* ----------------------------------------------------------
-     RENDERER — no need to edit below this line
+     No need to edit below this line
   ---------------------------------------------------------- */
-  function render() {
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function btn(label, href, primary) {
+    var a = el('a', 'btn ' + (primary ? 'primary' : 'ghost'), label);
+    a.href = href;
+    if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+    return a;
+  }
+  function fmtDate(iso, fallback) {
+    try {
+      var d = new Date(iso);
+      return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/Mexico_City' }) +
+        ' · ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Mexico_City' });
+    } catch (e) { return fallback || ''; }
+  }
+
+  // Normalize both sources into one card shape
+  function fromTT(e) {
+    return {
+      img: e.image, alt: e.name, title: e.name, venue: e.venue,
+      when: fmtDate(e.start, e.startFormatted) + (e.dates > 1 ? ' · ' + e.dates + ' dates' : ''),
+      desc: '',
+      cta: { label: e.onSale ? 'Get Tickets' : 'Details', href: e.url }
+    };
+  }
+
+  function card(s) {
+    var art = el('article', 'card show-card');
+    if (s.img) { var img = el('img'); img.src = s.img; img.alt = s.alt || s.title; img.loading = 'lazy'; if (s.pos) img.style.objectPosition = s.pos; art.appendChild(img); }
+    var body = el('div', 'card-body');
+    body.appendChild(el('p', 'show-sub', s.when));
+    body.appendChild(el('h3', 'show-title', s.title));
+    var meta = el('div', 'show-meta');
+    if (s.venue) meta.appendChild(el('div', null, s.venue));
+    if (s.desc) meta.appendChild(el('div', 'show-desc', s.desc));
+    body.appendChild(meta);
+    var row = el('div', 'btn-row');
+    row.appendChild(btn(s.cta.label, s.cta.href, true));
+    if (s.cta2) row.appendChild(btn(s.cta2.label, s.cta2.href, false));
+    body.appendChild(row);
+    art.appendChild(body);
+    return art;
+  }
+
+  function boxOfficeCard() {
+    var art = el('article', 'card show-card box-office');
+    var body = el('div', 'card-body');
+    body.appendChild(el('p', 'show-sub', 'Lady Zen Events'));
+    body.appendChild(el('h3', 'show-title', 'Every upcoming show, in one place.'));
+    body.appendChild(el('div', 'show-meta', 'Tickets for all Lady Zen productions are sold through our Ticket Tailor box office. New dates appear there first.'));
+    var row = el('div', 'btn-row');
+    row.appendChild(btn('See All Events', BOX_OFFICE, true));
+    row.appendChild(btn('Join the List', 'https://forms.gle/vQsiu2TUiRXCTkfP8', false));
+    body.appendChild(row);
+    art.appendChild(body);
+    return art;
+  }
+
+  function loadTT() {
+    if (!window.fetch) return Promise.resolve([]);
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 5000);
+    return fetch('/.netlify/functions/shows', ctrl ? { signal: ctrl.signal } : {})
+      .then(function (r) { return r.ok ? r.json() : { events: [] }; })
+      .then(function (j) { clearTimeout(t); if (j.boxOffice) BOX_OFFICE = j.boxOffice; return (j.events || []).map(fromTT); })
+      .catch(function () { clearTimeout(t); return []; });
+  }
+
+  function renderSection(list) {
     var section = document.getElementById('shows');
-    if (!section) return;
-
-    var container = section.querySelector('.container');
+    var container = section && section.querySelector('.container');
     if (!container) return;
-
-    // Shows grid
-    var grid = document.createElement('div');
-    grid.className = 'shows-grid';
+    var grid = el('div', 'shows-grid');
     grid.style.marginTop = '30px';
+    list.forEach(function (s) { grid.appendChild(card(s)); });
+    grid.appendChild(boxOfficeCard());
+    container.appendChild(grid);
+  }
 
-    shows.forEach(function (s) {
-      var metaRows = s.meta.map(function (m) {
-        return '<div><strong>' + m.label + ':</strong> ' + m.value + '</div>';
-      }).join('');
-
-      var btns = s.ctas.map(function (c) {
-        return '<a class="btn ' + (c.primary ? 'primary' : 'ghost') + '" href="' + c.href + '" target="_blank" rel="noopener noreferrer">' + c.label + '</a>';
-      }).join('');
-
-      var article = document.createElement('article');
-      article.className = 'card';
-      article.innerHTML =
-        '<img src="' + s.img + '" alt="' + s.alt + '">' +
-        '<div class="card-body">' +
-          '<p class="show-sub">' + s.sub + '</p>' +
-          '<h3 class="show-title">' + s.title + '</h3>' +
-          '<div class="show-meta">' +
-            metaRows +
-            '<div style="margin-top:10px;color:var(--muted);font-style:italic;font-family:var(--serif);font-size:1.02rem">' + s.desc + '</div>' +
-          '</div>' +
-          '<div class="btn-row">' + btns + '</div>' +
-        '</div>';
-
-      grid.appendChild(article);
+  /* Popup: once per browser session, a few seconds after load */
+  function popup(list) {
+    var KEY = 'ladyzen_shows_popup_seen';
+    try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+    var overlay = document.getElementById('showsOverlay');
+    if (!overlay) return;
+    var slot = overlay.querySelector('.popup-list');
+    list.slice(0, 3).forEach(function (s) {
+      var row = el('a', 'popup-show');
+      row.href = s.cta.href;
+      if (/^https?:/.test(s.cta.href)) { row.target = '_blank'; row.rel = 'noopener noreferrer'; }
+      if (s.img) { var i = el('img'); i.src = s.img; i.alt = ''; row.appendChild(i); }
+      var txt = el('div');
+      txt.appendChild(el('strong', null, s.title));
+      txt.appendChild(el('span', null, s.when + (s.venue ? ' · ' + s.venue : '')));
+      row.appendChild(txt);
+      slot.appendChild(row);
     });
-
-    if (shows.length) {
-      container.appendChild(grid);
-    } else {
-      var empty = document.createElement('div');
-      empty.className = 'shows-empty';
-      empty.innerHTML =
-        '<p class="t">New dates are on the way.</p>' +
-        '<p>Join the list to hear first when tickets go on sale, or bring Lady Zen to your own stage.</p>' +
-        '<div class="btn-row" style="justify-content:center">' +
-          '<a class="btn primary" href="https://forms.gle/vQsiu2TUiRXCTkfP8" target="_blank" rel="noopener noreferrer">Join the Mailing List</a>' +
-          '<a class="btn ghost" href="#book">Book Lady Zen</a>' +
-        '</div>';
-      container.appendChild(empty);
-      return;
+    overlay.querySelector('.popup-all').href = BOX_OFFICE;
+    function close() {
+      overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true');
+      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
     }
-
-    // Bay Area / follow note
-    var note = document.createElement('div');
-    note.className = 'bay-area-note';
-    note.innerHTML =
-      '<p class="bay-area-note-title">Lady Zen is performing in San Miguel de Allende and beyond — more shows coming soon.</p>' +
-      '<p class="bay-area-note-sub">Follow on Facebook for upcoming concerts, collaborations, and pop-up performances.</p>' +
-      '<a class="btn primary" href="https://www.facebook.com/theladyzen" target="_blank" rel="noopener noreferrer" style="display:inline-flex">Follow Lady Zen on Facebook →</a>';
-
-    container.appendChild(note);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay || e.target.closest('[data-close]')) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    overlay.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} }); });
+    setTimeout(function () { overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false'); }, 3500);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', render);
-  } else {
-    render();
+  function init() {
+    loadTT().then(function (tt) {
+      var list = tt.concat(manualShows);
+      renderSection(list);
+      popup(list);
+    });
   }
 
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
