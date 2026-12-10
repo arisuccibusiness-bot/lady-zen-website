@@ -673,6 +673,30 @@ img {
 .popup-show strong{display:block;font-family:var(--serif);font-size:1.25rem;color:var(--text-dark);line-height:1.15}
 .popup-show span{display:block;font-size:.88rem;color:#6e5f50;margin-top:2px}
 @media(max-width:540px){.popup-show img{width:80px}}
+
+/* ===== Featured show + box office banner ===== */
+.featured-show{margin-top:30px;border:1px solid rgba(228,202,147,.5);background:linear-gradient(180deg,rgba(32,24,17,.98),rgba(14,11,9,.98));box-shadow:0 24px 60px rgba(0,0,0,.4),0 0 0 1px rgba(200,158,82,.08) inset;overflow:hidden}
+.fs-media{position:relative;display:block}
+.fs-media img{width:100%;aspect-ratio:1172/373;object-fit:cover}
+.fs-media img:hover{transform:none}
+.fs-badge{position:absolute;top:16px;left:16px;background:var(--gold);color:#120f0c;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.fs-body{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;padding:30px 34px 34px}
+.fs-kicker{margin:0 0 10px;color:var(--gold-soft);text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:700}
+.fs-title{font-size:clamp(1.9rem,3.2vw,2.8rem);margin:0 0 10px;line-height:1.05}
+.fs-venue{margin:0 0 14px;color:var(--gold-soft);font-family:var(--serif);font-style:italic;font-size:1.15rem}
+.fs-summary{margin:0;color:var(--muted);font-size:1.02rem;line-height:1.7}
+.fs-tickets{display:flex;flex-direction:column;gap:14px;border-left:1px solid var(--line);padding-left:30px}
+.fs-price{margin:0;font-family:var(--serif);font-size:1.7rem;color:var(--text)}
+.fs-dates{display:flex;flex-wrap:wrap;gap:8px}
+.fs-date{text-decoration:none;font-size:.86rem;padding:8px 12px;border:1px solid rgba(228,202,147,.45);border-radius:999px;color:var(--text);transition:all .2s}
+.fs-date:hover{background:rgba(200,158,82,.18);border-color:var(--gold)}
+.fs-date.sold{opacity:.45;text-decoration:line-through}
+.fs-cta{align-self:flex-start;padding:16px 30px!important;font-size:.85rem!important}
+@media(max-width:860px){.fs-body{grid-template-columns:1fr;padding:22px}.fs-tickets{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}.fs-cta{align-self:stretch}}
+.box-office-banner{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 28px;border:1px solid rgba(228,202,147,.42);background:linear-gradient(90deg,rgba(200,158,82,.22),rgba(200,158,82,.06))}
+.box-office-banner .btn-row{margin-top:0}
+.bo-kicker{margin:0 0 4px;color:var(--gold-soft);text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:700}
+.bo-title{margin:0;font-family:var(--serif);font-size:1.6rem;color:var(--text)}
 </style>
 </head>
 <body>

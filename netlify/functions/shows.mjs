@@ -45,6 +45,9 @@ export default async () => {
     if (String(e.hidden) === "true" || String(e.private) === "true") continue;
     const k = e.event_series_id || e.id;
     const card = bySeries.get(k);
+    const prices = (e.ticket_types || []).filter((t) => t.status === "on_sale" && t.price > 0).map((t) => t.price);
+    const minPrice = prices.length ? Math.min(...prices) / 100 : null;
+    const date = { start: e.start?.iso, startUnix: start, checkout: e.url, soldOut: String(e.tickets_available) !== "true" };
     if (!card) {
       bySeries.set(k, {
         name: e.name,
@@ -57,9 +60,16 @@ export default async () => {
         cta: e.call_to_action || "Get tickets",
         onSale: String(e.tickets_available) === "true",
         dates: 1,
+        occurrences: [date],
+        minPrice,
+        currency: (e.currency || "mxn").toUpperCase(),
+        summary: summarize(e.description),
       });
     } else {
       card.dates += 1;
+      card.occurrences.push(date);
+      if (String(e.tickets_available) === "true") card.onSale = true;
+      if (minPrice != null && (card.minPrice == null || minPrice < card.minPrice)) card.minPrice = minPrice;
       if (start < card.startUnix) {
         card.startUnix = start; card.start = e.start?.iso; card.startFormatted = e.start?.formatted;
       }
@@ -67,10 +77,19 @@ export default async () => {
   }
 
   const events = [...bySeries.values()].sort((a, b) => a.startUnix - b.startUnix);
+  events.forEach((ev) => ev.occurrences.sort((a, b) => a.startUnix - b.startUnix));
   return json({ events, boxOffice: BOX_OFFICE });
 };
 
-function json(obj, ttl = 600) {
+// First real paragraph of the Ticket Tailor description, as plain text (max ~260 chars)
+function summarize(html) {
+  if (!html) return "";
+  const paras = html.split(/<\/p>|<br\s*\/?>/i).map((p) => p.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&#39;|&rsquo;/g, "’").replace(/&quot;/g, '"').trim()).filter(Boolean);
+  const pick = paras.find((p) => p.length > 80) || paras[0] || "";
+  return pick.length > 260 ? pick.slice(0, 257).replace(/\s+\S*$/, "") + "…" : pick;
+}
+
+function json(obj, ttl = 300) {
   return new Response(JSON.stringify(obj), {
     headers: {
       "content-type": "application/json; charset=utf-8",
