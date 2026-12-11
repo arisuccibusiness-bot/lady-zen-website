@@ -519,6 +519,22 @@ img {
       .link-list { flex-direction: column; gap: 8px; }
       .link-list a { text-align: center; }
     }
+
+    /* Coverage: videos + press cards */
+    .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+    .press-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+    @media(max-width:900px){.video-grid,.press-grid{grid-template-columns:1fr}}
+    .video-card,.press-card{display:flex;flex-direction:column;text-decoration:none;color:var(--text)}
+    .vc-thumb{position:relative;display:block;aspect-ratio:16/9;background:#000 center/cover no-repeat;border:1px solid var(--line);margin-bottom:12px}
+    .vc-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(200,158,82,.92);color:#120f0c;display:grid;place-items:center;font-size:1.1rem;transition:transform .2s}
+    .video-card:hover .vc-play{transform:translate(-50%,-50%) scale(1.08)}
+    .vc-kicker,.pc-outlet{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
+    .vc-title{font-family:var(--serif);font-size:1.35rem;line-height:1.25;margin-top:4px}
+    .press-card{padding:24px 24px 20px;border:1px solid var(--line);background:rgba(255,255,255,.02);transition:border-color .2s,transform .2s}
+    .press-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+    .pc-title{font-family:var(--serif);font-size:1.45rem;line-height:1.25;margin:8px 0 8px}
+    .pc-note{color:var(--muted);font-size:.92rem}
+    .pc-read{margin-top:14px;color:var(--gold-soft);font-size:.85rem;letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -540,6 +556,59 @@ img {
       <div class="hero-content">
         <h1>Press &amp; Media</h1>
         <p>Voice, story, and presence—across stage, screen, and soul.</p>
+      </div>
+    </section>
+
+    <section class="fade-in" id="coverage">
+      <div class="container">
+        <div class="section-kicker">Watch</div>
+        <h2>On stage and on screen.</h2>
+        <div class="video-grid">
+          <a class="video-card" href="https://www.youtube.com/watch?v=UIcdDTdePnQ" target="_blank" rel="noopener noreferrer">
+            <span class="vc-thumb" style="background-image:url('https://i.ytimg.com/vi/UIcdDTdePnQ/hqdefault.jpg')"><span class="vc-play" aria-hidden="true">&#9654;</span></span>
+            <span class="vc-kicker">TEDxSanMigueldeAllende</span>
+            <span class="vc-title">What Makes a Person Worth Loving?</span>
+          </a>
+          <a class="video-card" href="https://www.youtube.com/watch?v=Oprz4poKSRw" target="_blank" rel="noopener noreferrer">
+            <span class="vc-thumb" style="background-image:url('https://i.ytimg.com/vi/Oprz4poKSRw/hqdefault.jpg')"><span class="vc-play" aria-hidden="true">&#9654;</span></span>
+            <span class="vc-kicker">TEDxDirigo</span>
+            <span class="vc-title">Lyric Fusion Poetry: The Art of Saying, Yes</span>
+          </a>
+          <a class="video-card" href="https://www.youtube.com/watch?v=ZD7e2ZKV5zU" target="_blank" rel="noopener noreferrer">
+            <span class="vc-thumb" style="background-image:url('https://i.ytimg.com/vi/ZD7e2ZKV5zU/hqdefault.jpg')"><span class="vc-play" aria-hidden="true">&#9654;</span></span>
+            <span class="vc-kicker">The Fogcutters feat. Lady Zen</span>
+            <span class="vc-title">Faith, Hope and Love</span>
+          </a>
+        </div>
+
+        <div class="section-kicker" style="margin-top:56px">Reviews &amp; Features</div>
+        <h2>What the press is saying.</h2>
+        <div class="press-grid">
+          <a class="press-card" href="https://www.sfchronicle.com/entertainment/theater/article/marin-shakespeare-as-you-like-it-22303337.php" target="_blank" rel="noopener noreferrer">
+            <span class="pc-outlet">San Francisco Chronicle</span>
+            <span class="pc-title">Review: Marin Shakespeare’s <em>As You Like It</em></span>
+            <span class="pc-note">Theater review · Lady Zen as Musical Director and cast member</span>
+            <span class="pc-read">Read &rarr;</span>
+          </a>
+          <a class="press-card" href="https://www.marinij.com/2026/06/24/theater-review-lots-to-like-about-marin-shakes-as-you-like-it/" target="_blank" rel="noopener noreferrer">
+            <span class="pc-outlet">Marin Independent Journal</span>
+            <span class="pc-title">Theater review: Lots to like about Marin Shakes’ <em>As You Like It</em></span>
+            <span class="pc-note">June 24, 2026 · Theater review</span>
+            <span class="pc-read">Read &rarr;</span>
+          </a>
+          <a class="press-card" href="https://adelantemagazine.com/acclaimed-jazz-vocalist-lady-zen-and-a-film-about-her-incredible-life-story/" target="_blank" rel="noopener noreferrer">
+            <span class="pc-outlet">Adelante Magazine</span>
+            <span class="pc-title">Acclaimed jazz vocalist Lady Zen and a film about her incredible life story</span>
+            <span class="pc-note">Feature by Laura Moreno · on the film <em>What’s in a Name?</em></span>
+            <span class="pc-read">Read &rarr;</span>
+          </a>
+          <a class="press-card" href="https://datebook.sfchronicle.com/theater/marin-hamlet-more-than-because-shakespeare-said-so-18173332" target="_blank" rel="noopener noreferrer">
+            <span class="pc-outlet">SF Chronicle Datebook</span>
+            <span class="pc-title">Marin Shakespeare’s <em>Hamlet</em></span>
+            <span class="pc-note">Theater review</span>
+            <span class="pc-read">Read &rarr;</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -584,7 +653,8 @@ img {
                 <li>Collaborations with Grammy Award–winning artists and an internationally recognized live-performance practice</li>
               </ul>
               <div class="link-list">
-                <a href="https://www.youtube.com/watch?v=UIcdDTdePnQ" target="_blank" rel="noopener noreferrer">TEDx Talk</a>
+                <a href="https://www.youtube.com/watch?v=UIcdDTdePnQ" target="_blank" rel="noopener noreferrer">TEDxSanMigueldeAllende</a>
+                <a href="https://www.youtube.com/watch?v=Oprz4poKSRw" target="_blank" rel="noopener noreferrer">TEDxDirigo</a>
                 <a href="https://www.youtube.com/@theladyzen" target="_blank" rel="noopener noreferrer">YouTube</a>
                 <a href="https://www.sfchronicle.com/entertainment/theater/article/marin-shakespeare-as-you-like-it-22303337.php" target="_blank" rel="noopener noreferrer">SF Chronicle Review</a>
                 <a class="zen-email" data-u="Info" data-d="theladyzen.com" data-s="Music%20Booking%20Inquiry" href="#">Music Booking</a>
