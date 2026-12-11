@@ -2,7 +2,7 @@
    shows.js — Lady Zen upcoming shows + popup
    1. Ticket Tailor events load automatically (Netlify function /.netlify/functions/shows).
    2. Add shows NOT sold on Ticket Tailor (residencies, door-only nights) to `manualShows`.
-   3. A "See all events" Ticket Tailor card always shows last.
+   3. The next Ticket Tailor show becomes a large featured card; a box office banner always shows last.
    ========================================================= */
 
 (function () {
@@ -63,7 +63,8 @@
       img: e.image, alt: e.name, title: e.name, venue: e.venue,
       when: fmtDate(e.start, e.startFormatted) + (e.dates > 1 ? ' · ' + e.dates + ' dates' : ''),
       desc: '',
-      cta: { label: e.onSale ? 'Get Tickets' : 'Details', href: e.url }
+      cta: { label: e.onSale ? 'Get Tickets' : 'Details', href: e.url },
+      tt: e
     };
   }
 
@@ -85,16 +86,63 @@
     return art;
   }
 
-  function boxOfficeCard() {
-    var art = el('article', 'card show-card box-office');
-    var body = el('div', 'card-body');
-    body.appendChild(el('p', 'show-sub', 'Lady Zen Events'));
-    body.appendChild(el('h3', 'show-title', 'Every upcoming show, in one place.'));
-    body.appendChild(el('div', 'show-meta', 'Tickets for all Lady Zen productions are sold through our Ticket Tailor box office. New dates appear there first.'));
+  function boxOfficeBanner() {
+    var wrap = el('div', 'box-office-banner');
+    var txt = el('div');
+    txt.appendChild(el('p', 'bo-kicker', 'Lady Zen Events · Box Office'));
+    txt.appendChild(el('p', 'bo-title', 'Every show, every date, one place.'));
+    wrap.appendChild(txt);
     var row = el('div', 'btn-row');
     row.appendChild(btn('See All Events', BOX_OFFICE, true));
     row.appendChild(btn('Join the List', 'https://forms.gle/vQsiu2TUiRXCTkfP8', false));
-    body.appendChild(row);
+    wrap.appendChild(row);
+    return wrap;
+  }
+
+  function chipLabel(iso) {
+    try {
+      var d = new Date(iso);
+      return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/Mexico_City' }) +
+        ' · ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Mexico_City' });
+    } catch (e) { return ''; }
+  }
+
+  function rangeLabel(occ) {
+    if (!occ || !occ.length) return '';
+    var o = { month: 'short', day: 'numeric', timeZone: 'America/Mexico_City' };
+    var a = new Date(occ[0].start).toLocaleDateString('en-US', o);
+    var b = new Date(occ[occ.length - 1].start).toLocaleDateString('en-US', o);
+    return (a === b ? a : a + ' – ' + b) + (occ.length > 1 ? ' · ' + occ.length + ' shows' : '');
+  }
+
+  function featuredCard(c) {
+    var e = c.tt;
+    var art = el('article', 'featured-show');
+    if (e.image) {
+      var media = el('a', 'fs-media'); media.href = e.url; media.target = '_blank'; media.rel = 'noopener noreferrer';
+      var img = el('img'); img.src = e.image; img.alt = e.name; media.appendChild(img);
+      if (e.onSale) media.appendChild(el('span', 'fs-badge', 'On Sale Now'));
+      art.appendChild(media);
+    }
+    var body = el('div', 'fs-body');
+    var left = el('div', 'fs-info');
+    left.appendChild(el('p', 'fs-kicker', 'Next Up · ' + rangeLabel(e.occurrences || [])));
+    left.appendChild(el('h3', 'fs-title', e.name));
+    if (e.venue) left.appendChild(el('p', 'fs-venue', e.venue + ' · San Miguel de Allende'));
+    if (e.summary) left.appendChild(el('p', 'fs-summary', e.summary));
+    body.appendChild(left);
+    var right = el('div', 'fs-tickets');
+    if (e.minPrice) right.appendChild(el('p', 'fs-price', 'From $' + Number(e.minPrice).toLocaleString('en-US') + ' ' + (e.currency || 'MXN')));
+    var chips = el('div', 'fs-dates');
+    (e.occurrences || []).slice(0, 8).forEach(function (o) {
+      var a = el('a', 'fs-date' + (o.soldOut ? ' sold' : ''), chipLabel(o.start) + (o.soldOut ? ' · Sold out' : ''));
+      a.href = o.checkout || e.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      chips.appendChild(a);
+    });
+    right.appendChild(chips);
+    var b = btn(e.onSale ? 'Get Tickets' : 'Details', e.url, true); b.className += ' fs-cta';
+    right.appendChild(b);
+    body.appendChild(right);
     art.appendChild(body);
     return art;
   }
@@ -113,11 +161,18 @@
     var section = document.getElementById('shows');
     var container = section && section.querySelector('.container');
     if (!container) return;
-    var grid = el('div', 'shows-grid');
-    grid.style.marginTop = '30px';
-    list.forEach(function (s) { grid.appendChild(card(s)); });
-    grid.appendChild(boxOfficeCard());
-    container.appendChild(grid);
+    var rest = list;
+    if (list.length && list[0].tt) {
+      container.appendChild(featuredCard(list[0]));
+      rest = list.slice(1);
+    }
+    if (rest.length) {
+      var grid = el('div', 'shows-grid');
+      grid.style.marginTop = '28px';
+      rest.forEach(function (s) { grid.appendChild(card(s)); });
+      container.appendChild(grid);
+    }
+    container.appendChild(boxOfficeBanner());
   }
 
   /* Popup: once per browser session, a few seconds after load */
