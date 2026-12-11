@@ -23,6 +23,26 @@
       desc:  'Lady Zen\'s Saturday night residency. Raw, live, and soulful, with Osmar Aquino, Aaron Romo, and Charly de Aguinaga. Cover $400 MXN.',
       cta:   { label: 'Reserve Your Spot', href: 'mailto:cantordelanoche@gmail.com?subject=Juke%20Joint%20Three%20Reservation' },
       cta2:  { label: 'WhatsApp', href: 'https://wa.me/524151671418' }
+    },
+    {
+      img:   'assets/images/shows/rocky-horror-shadow-cast-2027.jpg',
+      alt:   'Coming soon: The Rocky Horror Shadow Cast, January 2027',
+      pos:   'center 50%',
+      when:  'Coming Soon · January 2027',
+      title: 'The Rocky Horror Shadow Cast',
+      venue: 'San Miguel de Allende',
+      desc:  'The cult classic, live, with a full shadow cast. Dates and tickets soon.',
+      cta:   { label: 'Get Notified', href: 'https://forms.gle/vQsiu2TUiRXCTkfP8' }
+    },
+    {
+      img:   'assets/images/shows/sade-valentines-2027.jpg',
+      alt:   'Coming soon: Lady Zen Sings Sade, A Tribute to the One I Love, Valentine\'s Day 2027',
+      pos:   'center 45%',
+      when:  'Coming Soon · Valentine\'s Day 2027',
+      title: 'Lady Zen Sings Sade',
+      venue: 'A Tribute to the One I Love · San Miguel de Allende',
+      desc:  'A Valentine\'s evening of Sade\'s songbook. Dates and tickets soon.',
+      cta:   { label: 'Get Notified', href: 'https://forms.gle/vQsiu2TUiRXCTkfP8' }
     }
     /* Template:
     ,{

@@ -610,6 +610,8 @@ img {
 .producer-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:38px;margin-top:30px;align-items:start}
 @media(max-width:980px){.producer-wrap{grid-template-columns:1fr}}
 .producer-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line)}
+.producer-photo img.events-logo{aspect-ratio:auto;object-fit:contain;border:0;max-width:300px;display:block;margin:0 auto 22px;mix-blend-mode:lighten}
+.soon-tag{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 10px;border:1px solid var(--gold);border-radius:999px;font-family:var(--sans,inherit);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);font-style:normal}
 .prod-list{display:grid;gap:16px}
 .prod{padding:20px 24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(28,21,16,.94),rgba(15,12,10,.98))}
 .prod h3{font-size:1.6rem;margin-bottom:6px}
@@ -752,9 +754,10 @@ img {
         <section id="tedx" class="fade-in">
       <div class="container">
         <div class="section-kicker">TEDxSanMigueldeAllende · Now Streaming</div>
-        <h2>Lady Zen on the TEDx stage.</h2>
+        <h2>What Makes a Person Worth Loving?</h2>
+        <p class="lead">Alzenira (Lady Zen) Quezada on the TEDx stage.</p>
         <div class="tedx-wrap">
-          <div class="video-facade" id="tedxVideo" data-id="UIcdDTdePnQ" style="background-image:url('https://i.ytimg.com/vi/UIcdDTdePnQ/hqdefault.jpg')" role="button" tabindex="0" aria-label="Play Lady Zen's TEDx talk">
+          <div class="video-facade" id="tedxVideo" data-id="UIcdDTdePnQ" style="background-image:url('https://i.ytimg.com/vi/UIcdDTdePnQ/hqdefault.jpg')" role="button" tabindex="0" aria-label="Play the TEDx talk What Makes a Person Worth Loving?">
             <button type="button" aria-hidden="true" tabindex="-1">&#9654;</button>
           </div>
           <div class="tedx-copy">
@@ -838,10 +841,21 @@ img {
         <p class="lead">Lady Zen doesn’t just headline the night. She creates it. Through Lady Zen Events she conceives, casts, and produces ticketed live experiences in San Miguel de Allende, and partners with venues, sponsors, and causes to make them happen.</p>
         <div class="producer-wrap">
           <div class="producer-photo">
+            <img class="events-logo" src="assets/images/brand/lady-zen-events-logo.jpg" alt="Lady Zen Events logo: a gold tiger in an ornamental medallion" loading="lazy">
             <img src="assets/images/gallery/g11.jpg" alt="Lady Zen performing under purple stage light">
           </div>
           <div>
             <div class="prod-list">
+              <div class="prod">
+                <h3>The Rocky Horror Shadow Cast <span class="soon-tag">January 2027</span></h3>
+                <p class="where">Coming soon · San Miguel de Allende</p>
+                <p>The cult classic, live, with a full shadow cast.</p>
+              </div>
+              <div class="prod">
+                <h3>Lady Zen Sings Sade <span class="soon-tag">Valentine’s Day 2027</span></h3>
+                <p class="where">Coming soon · A Tribute to the One I Love</p>
+                <p>A Valentine’s evening of Sade’s songbook, sung by Lady Zen.</p>
+              </div>
               <div class="prod">
                 <h3>A Tribute to Stevie Wonder</h3>
                 <p class="where">Johnny’s Piano Bar · San Miguel de Allende</p>
@@ -988,7 +1002,7 @@ img {
       var f = document.getElementById('tedxVideo');
       if (!f) return;
       function play(){
-        f.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + f.dataset.id + '?autoplay=1&rel=0" title="Lady Zen TEDx Talk" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+        f.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + f.dataset.id + '?autoplay=1&rel=0" title="What Makes a Person Worth Loving? | Alzenira (Lady Zen) Quezada | TEDxSanMigueldeAllende" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
         f.style.cursor = 'default';
         f.removeEventListener('click', play);
       }
