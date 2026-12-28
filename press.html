@@ -535,6 +535,31 @@ img {
     .pc-title{font-family:var(--serif);font-size:1.45rem;line-height:1.25;margin:8px 0 8px}
     .pc-note{color:var(--muted);font-size:.92rem}
     .pc-read{margin-top:14px;color:var(--gold-soft);font-size:.85rem;letter-spacing:.08em}
+
+    /* ===== Mobile tighten (Dec 2026) ===== */
+    @media (max-width:768px){
+      section{padding:48px 0}
+  .nav-inner{flex-direction:row !important;flex-wrap:nowrap !important;min-height:56px !important;padding:6px 0 !important;gap:12px !important}
+  .nav-brand{flex:0 0 auto}
+  .nav-brand img{content:url(assets/images/brand/lady-zen-wordmark.png);max-height:20px !important;width:auto !important}
+  .nav-links{width:auto !important;flex:1 1 auto;min-width:0}
+  .page-top{padding-top:60px !important}
+  .box-office-banner .btn-row{flex-wrap:nowrap;gap:8px}
+  .box-office-banner .btn{flex:1;padding:11px 10px;font-size:.66rem}
+      .nav-links{flex-wrap:nowrap !important;overflow-x:auto;justify-content:flex-start !important;gap:16px !important;scrollbar-width:none;padding:0 4px 2px}
+      .nav-links::-webkit-scrollbar{display:none}
+      .nav-links a{flex:0 0 auto}
+      .video-grid,.gallery-grid{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-left:-20px;margin-right:-20px;padding:0 20px 8px;scrollbar-width:none}
+      .video-grid::-webkit-scrollbar,.gallery-grid::-webkit-scrollbar{display:none}
+      .video-grid > *{flex:0 0 82%;scroll-snap-align:start}
+      .gallery-grid > *{flex:0 0 72%;scroll-snap-align:start;height:300px !important;grid-column:auto !important;grid-row:auto !important}
+      .gallery-item img{height:100%;width:100%;object-fit:cover}
+      .bucket-media.two{grid-template-columns:1fr !important}
+      .bucket-media.two img:nth-child(2){display:none}
+      .bucket-media img{aspect-ratio:4/3;max-height:260px}
+      .press-card{padding:18px}
+      .pc-title{font-size:1.25rem}
+    }
 </style>
 </head>
 <body>

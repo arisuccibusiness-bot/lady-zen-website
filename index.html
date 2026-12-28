@@ -703,6 +703,76 @@ img {
 .box-office-banner .btn-row{margin-top:0}
 .bo-kicker{margin:0 0 4px;color:var(--gold-soft);text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:700}
 .bo-title{margin:0;font-family:var(--serif);font-size:1.6rem;color:var(--text)}
+
+/* ===== Cocky Hen ===== */
+#cocky-hen{background:radial-gradient(ellipse at top left,rgba(200,158,82,.12),transparent 60%),var(--bg)}
+.ch-wrap{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
+@media(max-width:900px){.ch-wrap{grid-template-columns:1fr;gap:24px}}
+.ch-note{color:var(--gold-soft);font-style:italic;font-family:var(--serif);font-size:1.15rem;margin-top:14px}
+.ch-form{display:grid;gap:14px;padding:26px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.ch-form label,.ch-interest legend{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--gold-soft);margin-bottom:6px}
+.ch-form input[type=text],.ch-form input:not([type]),.ch-form input[type=email]{width:100%;padding:12px 14px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--text);font:inherit;border-radius:2px}
+.ch-interest{border:0;padding:0;margin:0}
+.ch-interest label{display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-weight:400;font-size:.98rem;color:var(--text);margin:6px 0}
+.ch-interest input{accent-color:var(--gold);width:18px;height:18px}
+.ch-form button{font-family:var(--sans);cursor:pointer}
+.ch-status{color:var(--gold-soft);font-family:var(--serif);font-size:1.3rem;margin:0}
+
+/* ===== Mobile tighten (Dec 2026) ===== */
+.read-more{display:none}
+.m-bar{display:none}
+@media (max-width:768px){
+  section{padding:48px 0}
+  .hero + section{padding-top:48px}
+  h2{font-size:clamp(1.9rem,8vw,2.4rem)}
+  .lead{font-size:.98rem}
+  /* nav: one swipeable row */
+  .nav-inner{flex-direction:row !important;flex-wrap:nowrap !important;min-height:56px !important;padding:6px 0 !important;gap:12px !important}
+  .nav-brand{flex:0 0 auto}
+  .nav-brand img{content:url(assets/images/brand/lady-zen-wordmark.png);max-height:20px !important;width:auto !important}
+  .nav-links{width:auto !important;flex:1 1 auto;min-width:0}
+  .page-top{padding-top:57px !important}
+  .hero{padding-top:0 !important;min-height:auto !important;padding-bottom:30px !important}
+  .box-office-banner .btn-row{flex-wrap:nowrap;gap:8px}
+  .box-office-banner .btn{flex:1;padding:11px 10px;font-size:.66rem}
+  .nav-links{flex-wrap:nowrap !important;overflow-x:auto;justify-content:flex-start !important;gap:16px !important;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 4px 2px}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{flex:0 0 auto}
+  /* swipe rows */
+  .shows-grid,.offer-grid,.prod-list{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-left:-20px;margin-right:-20px;padding:0 20px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .shows-grid::-webkit-scrollbar,.offer-grid::-webkit-scrollbar,.prod-list::-webkit-scrollbar{display:none}
+  .shows-grid > *,.offer-grid > *,.prod-list > *{flex:0 0 82%;scroll-snap-align:start}
+  .show-card img{height:170px}
+  .show-desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .swipe-hint{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);margin:10px 0 0}
+  /* TEDx */
+  .tedx-copy .pull + p{display:none}
+  .tedx-copy blockquote p:first-child{font-size:1.05rem !important}
+  /* bio */
+  .bio-image img{aspect-ratio:4/3;object-fit:cover;object-position:center 25%;width:100%}
+  .bio-more{display:none}
+  .bio-more.open{display:block}
+  .read-more{display:inline-block;background:none;border:0;padding:0;margin:6px 0 4px;color:#7a5f2f;font:inherit;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  /* producer */
+  .producer-photo img:not(.events-logo){display:none}
+  .producer-photo img.events-logo{max-width:170px;margin-bottom:6px}
+  .services{grid-template-columns:1fr 1fr;font-size:.85rem}
+  /* booking form: pair short fields */
+  .book-form{grid-template-columns:1fr 1fr;padding:20px;gap:12px}
+  .book-form > div{grid-column:1/-1}
+  .book-form > div:has(#bf-date),.book-form > div:has(#bf-city),.book-form > div:has(#bf-size),.book-form > div:has(#bf-budget){grid-column:auto}
+  .book-form textarea{min-height:110px}
+  /* contact: tighter */
+  #contact .bio-wrap{grid-template-columns:1fr !important;gap:10px !important}
+  #contact h3{font-size:1.4rem !important}
+  #contact .btn-row{gap:8px}
+  #contact .btn{padding:10px 14px;font-size:.68rem}
+  /* sticky action bar */
+  .m-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(13,11,9,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+  .m-bar a{flex:1;text-align:center;padding:12px 8px;border:1px solid var(--gold);border-radius:999px;color:var(--gold-soft);text-decoration:none;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  .m-bar a.m-bar-cta{background:var(--gold);color:#120f0c}
+  footer{padding-bottom:90px}
+}
 </style>
 </head>
 <body>
@@ -716,6 +786,7 @@ img {
         <a href="#artist">Artist</a>
         <a href="#producer">Producer</a>
         <a href="press.html">Press</a>
+        <a href="#cocky-hen">Cocky Hen</a>
         <a class="nav-cta" href="#book">Book</a>
       </div>
     </div>
@@ -795,9 +866,12 @@ img {
           <div>
             <div class="bio-copy">
               <p><strong>Lady Zen</strong> <span style="color:#9a7332">(she/her · they/them)</span> is an internationally acclaimed Fulbright singer, poet, librettist, and actor whose work lives at the intersection of voice, story, and truth.</p>
+              <div class="bio-more" id="bioMore">
               <p>Known for a genre-defying style called Lyric Fusion Poetics, Lady Zen weaves together opera, jazz, rhythm, and spoken word into something entirely her own. Her performances do not just entertain. They move, carrying audiences across memory, identity, longing, and liberation.</p>
               <p>Lady Zen made her Lincoln Center debut at the 36th Annual New York Cabaret Convention and has performed at Birdland NYC, Jazz at Lincoln Center, the Mabel Mercer Foundation, and on the TEDx stage. She has composed for and performed with Marin Shakespeare Company, collaborated with Grammy Award–winning artists, and is the subject of the multi-award-winning biopic <em>What’s in a Name?</em>, directed by Jon Tracy.</p>
               <p>Based in San Miguel de Allende, Mexico, Lady Zen also produces her own live shows through Lady Zen Events. As a queer artist, her work is rooted in resilience, originality, and unapologetic presence. On stage, screen, or page, she creates spaces where people feel something real, and remember it.</p>
+              </div>
+              <button type="button" class="read-more" aria-controls="bioMore" aria-expanded="false">Read the full bio</button>
               <div class="btn-row" style="margin-top:26px">
                 <a class="btn primary" href="#book">Booking Inquiry</a>
                 <a class="btn dark-ghost" href="press.html">Press &amp; Media</a>
@@ -813,6 +887,7 @@ img {
         <div class="section-kicker">Book the Artist</div>
         <h2>Bring Lady Zen to your stage.</h2>
         <p class="lead">Concerts, private evenings, keynotes, and theater. Every engagement is shaped to the room and the audience.</p>
+        <p class="swipe-hint" hidden>Swipe to see more &rarr;</p>
         <div class="offer-grid">
           <article class="offer">
             <h3>Concerts &amp; Festivals</h3>
@@ -938,6 +1013,33 @@ img {
       </div>
     </section>
 
+    <section id="cocky-hen" class="fade-in">
+      <div class="container">
+        <div class="ch-wrap">
+          <div class="ch-copy">
+            <div class="section-kicker">Coming in 2027 · Invitation Only</div>
+            <h2>The Cocky Hen</h2>
+            <p class="lead">Private, members-only evenings: an exclusive chef’s table and personal music experiences with Lady Zen, for a small room of guests.</p>
+            <p class="ch-note">There are no public tickets. Only people on this list will be invited.</p>
+          </div>
+          <form class="ch-form" name="cocky-hen" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="cockyHenForm">
+            <input type="hidden" name="form-name" value="cocky-hen">
+            <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+            <div><label for="ch-name">Name</label><input id="ch-name" name="name" required autocomplete="name"></div>
+            <div><label for="ch-email">Email</label><input id="ch-email" name="email" type="email" required autocomplete="email"></div>
+            <div><label for="ch-phone">WhatsApp (optional)</label><input id="ch-phone" name="whatsapp" autocomplete="tel"></div>
+            <fieldset class="ch-interest">
+              <legend>I’m interested in</legend>
+              <label><input type="checkbox" name="interest" value="Chef's table dinners"> Chef’s table dinners</label>
+              <label><input type="checkbox" name="interest" value="Personal music experiences"> Personal music experiences</label>
+            </fieldset>
+            <button class="btn primary" type="submit">Request an Invitation</button>
+            <p class="ch-status" id="chStatus" style="display:none">You’re on the list. Watch your inbox for an invitation.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <section id="contact" class="fade-in">
       <div class="container">
         <div class="section-kicker">Contact</div>
@@ -1050,7 +1152,40 @@ img {
       });
     })();
 
+    // Bio "read more" (mobile)
+    document.querySelectorAll('.read-more').forEach(function(b){
+      b.addEventListener('click', function(){
+        var t = document.getElementById(b.getAttribute('aria-controls'));
+        var open = t.classList.toggle('open');
+        b.setAttribute('aria-expanded', open);
+        b.textContent = open ? 'Show less' : 'Read the full bio';
+      });
+    });
+
+    // Cocky Hen invitation list (Netlify Forms)
+    (function(){
+      var form = document.getElementById('cockyHenForm');
+      if (!form) return;
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var data = new FormData(form);
+        fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() })
+          .then(function(r){
+            if (!r.ok) throw new Error('form post failed');
+            form.querySelectorAll('div, fieldset, button').forEach(function(d){ d.style.display = 'none'; });
+            document.getElementById('chStatus').style.display = 'block';
+          })
+          .catch(function(){
+            window.location.href = 'mailto:Info@theladyzen.com?subject=' + encodeURIComponent('Cocky Hen invitation list') + '&body=' + encodeURIComponent((data.get('name')||'') + '\n' + (data.get('email')||'') + '\n' + (data.get('whatsapp')||'') + '\n' + data.getAll('interest').join(', '));
+          });
+      });
+    })();
+
   </script>
+  <div class="m-bar" aria-label="Quick links">
+    <a href="#shows">Upcoming Shows</a>
+    <a class="m-bar-cta" href="#book">Book Lady Zen</a>
+  </div>
   <script src="shows.js" defer></script>
 </body>
 </html>
